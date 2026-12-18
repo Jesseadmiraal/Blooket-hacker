@@ -12,8 +12,11 @@
       font-family: Arial, sans-serif;
       text-align: center;
       
-      /* Strakke donkere achtergrondkleur in plaats van een afbeelding */
-      background-color: #ffffff;
+      /* Achtergrondafbeelding */
+      background-image: url('blizzard.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
 
       display: flex;
       flex-direction: column;
@@ -28,10 +31,9 @@
     }
 
     .logo {
-      width: 75px;
-      height: 75px;
+      width: 77px;
+      height: 77px;
       object-fit: contain;
-      border-radius: 16px;
       display: block;
     }
 
@@ -84,6 +86,10 @@
       border-radius: 50%;
     }
 
+    input:checked + .slider {
+      background-color: #2ecc71; /* Groen (AAN) */
+    }
+
     input:checked + .slider:before {
       transform: translateX(28px);
     }
@@ -92,7 +98,7 @@
 <body>
 
   <!-- Klikbaar logo -->
-  <a href="https://www.blooket.com" target="_blank" class="logo-link">
+  <a href="https://dashboard.blooket.com/set/6a3ba9ae57555072c4198f0a" target="_blank" class="logo-link">
     <img src="icon.png" alt="Logo" class="logo">
   </a>
   
