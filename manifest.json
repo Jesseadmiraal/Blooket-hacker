@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Blooket Hacker",
-  "version": "3.3",
+  "version": "3.4",
   "description": "Get many Blooket tokens in 3 minutes!",
   "browser_specific_settings": {
     "gecko": {
@@ -15,7 +15,8 @@
   },
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -24,7 +25,9 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.blooket.com/*"
+        "*://solo.blooket.com/*",
+        "*://classic.blooket.com/*",
+        "*://dashboard.blooket.com/*"
       ],
       "js": [
         "content.js"

@@ -5,26 +5,194 @@
   <style>
     body {
       width: 320px;
-      height: 220px;
+      min-height: 220px;
       margin: 0;
       padding: 20px 15px;
       box-sizing: border-box;
       font-family: Arial, sans-serif;
       text-align: center;
-      
-      /* Achtergrondafbeelding */
       background-image: url('blizzard.png');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    /* Klikbare link om het logo */
+    body.no-event-background {
+      background-image: none;
+      background-color: #ffffff;
+    }
+
+    .settings-button {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 6px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      color: #222222;
+      cursor: pointer;
+    }
+
+    .settings-button:hover,
+    .settings-button:focus-visible {
+      background: #ffffff;
+    }
+
+    .info-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      color: #222222;
+    }
+
+    .info-link[hidden] {
+      display: none;
+    }
+
+    .info-link:hover,
+    .info-link:focus-visible {
+      background: #ffffff;
+    }
+
+    .info-link svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .settings-button svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .settings-panel {
+      position: absolute;
+      z-index: 1;
+      top: 50px;
+      right: 8px;
+      width: 220px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #222222;
+      text-align: left;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .settings-panel[hidden] {
+      display: none;
+    }
+
+    .setting-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .setting-option + .setting-option {
+      margin-top: 12px;
+    }
+
+    .settings-panel .switch {
+      width: 44px;
+      height: 24px;
+      flex: 0 0 44px;
+    }
+
+    .settings-panel .slider {
+      border-radius: 24px;
+    }
+
+    .settings-panel .slider:before {
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+    }
+
+    .settings-panel input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .toggle-error {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 10px 0 0;
+      padding: 9px;
+      border: 2px solid #a80000;
+      border-radius: 6px;
+      background: #d80000;
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 16px;
+      text-align: left;
+    }
+
+    .toggle-error[hidden] {
+      display: none;
+    }
+
+    .settings-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: #666666;
+      font-size: 12px;
+    }
+
+    .settings-footer a {
+      color: #0969da;
+      text-decoration: none;
+    }
+
+    .settings-footer a:hover,
+    .settings-footer a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .settings-footer-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .toggle-error-icon {
+      flex: 0 0 24px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #d80000;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 24px;
+      text-align: center;
+    }
+
     .logo-link {
       display: inline-block;
       text-decoration: none;
@@ -44,7 +212,6 @@
       margin: 10px 0 12px 0;
     }
 
-    /* Schakelaar styling */
     .switch-container {
       display: flex;
       align-items: center;
@@ -68,7 +235,7 @@
       position: absolute;
       cursor: pointer;
       top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #e74c3c; /* Rood (UIT) */
+      background-color: #e74c3c;
       transition: .3s;
       border-radius: 32px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
@@ -87,7 +254,7 @@
     }
 
     input:checked + .slider {
-      background-color: #2ecc71; /* Groen (AAN) */
+      background-color: #2ecc71;
     }
 
     input:checked + .slider:before {
@@ -97,7 +264,50 @@
 </head>
 <body>
 
-  <!-- Klikbaar logo -->
+  <a class="info-link" href="https://sites.google.com/view/get-blooket-tokens/info" target="_blank" rel="noopener noreferrer" aria-label="Informatie">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M13,17H11V11H13V17M13,9H11V7H13V9Z"/>
+    </svg>
+  </a>
+
+  <button class="settings-button" id="settingsButton" type="button" aria-label="Instellingen" aria-expanded="false" aria-controls="settingsPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19.14,12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94L14.37,2.8a.49.49 0 0 0-.49-.4h-3.84a.49.49 0 0 0-.49.4L9.19,5.32c-.59.23-1.14.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.64,8.84a.5.5 0 0 0 .12.64l2.03,1.58c-.05.31-.08.63-.08.94s.03.63.08.94l-2.03,1.58a.5.5 0 0 0-.12.64l1.92,3.32c.12.21.37.29.61.22l2.39-.96c.49.39 1.04.71 1.63.94l.36,2.52c.04.23.25.4.49.4h3.84c.24,0 .45-.17.49-.4l.36-2.52c.59-.23 1.14-.55 1.63-.94l2.39.96c.23.09.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.02-1.58ZM12,15.5a3.5,3.5 0 1 1 0-7 3.5,3.5 0 0 1 0,7Z"/>
+    </svg>
+  </button>
+
+  <div class="settings-panel" id="settingsPanel" hidden>
+    <div class="setting-option">
+      <span>Event background</span>
+      <label class="switch">
+        <input type="checkbox" id="eventBackground" aria-label="Event background">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-option">
+      <span>Speeding up opening packs</span>
+      <label class="switch">
+        <input type="checkbox" id="dashboardAutomation" aria-label="Speeding up opening packs">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-option">
+      <span>Show information icon</span>
+      <label class="switch">
+        <input type="checkbox" id="showInfoIcon" aria-label="Show information icon">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="settings-footer">
+      <div class="settings-footer-links">
+        <a href="https://github.com/Jesseadmiraal/Blooket-hacker" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="https://tally.so/r/Ge9qKe" target="_blank" rel="noopener noreferrer">feedback</a>
+        <a href="https://sites.google.com/view/get-blooket-tokens" target="_blank" rel="noopener noreferrer">website</a>
+      </div>
+      <span>V4</span>
+    </div>
+  </div>
+
   <a href="https://dashboard.blooket.com/set/6a3ba9ae57555072c4198f0a" target="_blank" class="logo-link">
     <img src="icon.png" alt="Logo" class="logo">
   </a>
@@ -109,6 +319,10 @@
       <input type="checkbox" id="toggleSwitch">
       <span class="slider"></span>
     </label>
+  </div>
+  <div class="toggle-error" id="toggleError" role="alert" aria-live="polite" hidden>
+    <span class="toggle-error-icon" aria-hidden="true">!</span>
+    <span id="toggleErrorText"></span>
   </div>
 
   <script src="popup.js"></script>
