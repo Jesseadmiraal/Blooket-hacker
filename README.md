@@ -1,9 +1,9 @@
 This is the first Blooket Hacker add-on for Firefox.
 Install the extension at this website: addons.mozilla.org/firefox/addon/blooket-hacker/
+For more information go to: sites.google.com/view/get-blooket-tokens/info/
 Give me feedback at this website: tally.so/r/Ge9qKe
 
-I am now working on a V4 with new useful features.
-The version that is now live is V3.3
+The version that is now live is V4
 
 Greetings:
 The Blooket Hacker team
