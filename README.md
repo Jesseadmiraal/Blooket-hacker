@@ -3,7 +3,7 @@ Install the extension at this website: addons.mozilla.org/firefox/addon/blooket-
 For more information go to: sites.google.com/view/get-blooket-tokens/info/
 Give me feedback at this website: tally.so/r/Ge9qKe
 
-Thnx @joepadmiraal
+Thnx @joepadmiraal for testing the apha fase!
 
 The version that is now live is V4
 
